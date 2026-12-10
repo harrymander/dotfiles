@@ -4,6 +4,8 @@
 # Enable from $PROFILE, before any tool that wraps the prompt (e.g. zoxide):
 #   $PowerShellPromptShowGit = $true   # $false hides git info
 #   . "$HOME\dotfiles\powershell\prompt.ps1"
+#
+# Adapted from ../bash/prompt.bash using GitHub Copilot with Claude Sonnet 5.5.
 
 function Get-GitPromptStatus {
     if (-not (Get-Command git -ErrorAction SilentlyContinue)) { return $null }
