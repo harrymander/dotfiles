@@ -80,7 +80,6 @@ function Get-GitPromptText {
 
 function global:prompt {
     $success = $?
-    $exitCode = $global:LASTEXITCODE
 
     $esc = [char]27
     $reset = "$esc[0m"
@@ -95,11 +94,7 @@ function global:prompt {
         if ($status) { $out += Get-GitPromptText -Status $status -Reset $reset }
     }
 
-    if (-not $success) {
-        $code = if ($exitCode) { $exitCode } else { 1 }
-        $out += " $red[$code]$reset"
-    }
+    if (-not $success) { $out += " $red[!]$reset" }
 
-    $global:LASTEXITCODE = $exitCode
     return "$out> "
 }
